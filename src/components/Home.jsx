@@ -2,6 +2,7 @@
 import { Link } from "react-router-dom";
 import "../assets/css/home.css";
 import { getCollectionProducts } from "../utils/collectionConfig";
+import useProducts from "../hooks/useProducts";
 
 const listBanners = [
   "/img/Banner6.png",
@@ -10,10 +11,10 @@ const listBanners = [
   "/img/Banner8.png",
 ];
 
-function Home() {
-  const [products, setProducts] = useState([]);
+function Home({ onOpenProduct }) {
   const [currentIdx, setCurrentIdx] = useState(0);
   const [timeLeft, setTimeLeft] = useState({ h: 1, m: 32, s: 54 });
+  const { products, loading, error } = useProducts();
 
   const scrollRefFlash = useRef(null);
   const scrollRefGifts = useRef(null);
@@ -51,13 +52,6 @@ function Home() {
     return () => clearInterval(timer);
   }, []);
 
-  useEffect(() => {
-    fetch("/product.json")
-      .then((res) => res.json())
-      .then((data) => setProducts(data))
-      .catch((err) => console.error("Lỗi:", err));
-  }, []);
-
   const handleScroll = (ref, direction) => {
     if (!ref.current) return;
 
@@ -65,6 +59,13 @@ function Home() {
       left: direction === "left" ? -400 : 400,
       behavior: "smooth",
     });
+  };
+
+  const handleProductKeyDown = (event, product) => {
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      onOpenProduct?.(product);
+    }
   };
 
   const flashSaleProducts = useMemo(() => getCollectionProducts(products, "flash-deals", 10), [products]);
@@ -75,6 +76,8 @@ function Home() {
 
   return (
     <div className="home-body">
+      {loading && <p>Đang tải sản phẩm...</p>}
+      {error && <p role="alert">{error}</p>}
       <section className="main-banner-container">
         <div className="banner-slider" style={{ transform: `translateX(-${currentIdx * 100}%)` }}>
           {listBanners.map((banner, index) => (
@@ -112,7 +115,14 @@ function Home() {
           </button>
           <div className="sync-card-list" ref={scrollRefFlash}>
             {flashSaleProducts.map((p) => (
-              <div key={`flash-${p.id}`} className="sync-card">
+              <div
+                key={`flash-${p.id}`}
+                className="sync-card"
+                role="button"
+                tabIndex={0}
+                onClick={() => onOpenProduct?.(p)}
+                onKeyDown={(event) => handleProductKeyDown(event, p)}
+              >
                 <div className="sync-img-box">
                   <img src={p.image} alt="product" />
                   <span className="sync-badge red-badge">-{p.discount}%</span>
@@ -150,7 +160,14 @@ function Home() {
           </button>
           <div className="sync-card-list" ref={scrollRefGifts}>
             {giftProducts.map((p) => (
-              <div key={`gift-${p.id}`} className="sync-card">
+              <div
+                key={`gift-${p.id}`}
+                className="sync-card"
+                role="button"
+                tabIndex={0}
+                onClick={() => onOpenProduct?.(p)}
+                onKeyDown={(event) => handleProductKeyDown(event, p)}
+              >
                 <div className="sync-img-box">
                   <img src={p.image} alt="product" />
                   <span className="sync-badge green-badge">CÓ QUÀ</span>
@@ -182,7 +199,14 @@ function Home() {
           </button>
           <div className="sync-card-list" ref={scrollRefQuickBuy}>
             {cheapestProducts.map((p) => (
-              <div key={`quick-${p.id}`} className="sync-card">
+              <div
+                key={`quick-${p.id}`}
+                className="sync-card"
+                role="button"
+                tabIndex={0}
+                onClick={() => onOpenProduct?.(p)}
+                onKeyDown={(event) => handleProductKeyDown(event, p)}
+              >
                 <div className="sync-img-box">
                   <img src={p.image} alt="product" />
                   <span className="sync-badge blue-badge">-{p.discount}%</span>
@@ -214,7 +238,14 @@ function Home() {
           </button>
           <div className="sync-card-list" ref={scrollRefBrands}>
             {brandDeals.map((p) => (
-              <div key={`brand-${p.id}`} className="sync-card">
+              <div
+                key={`brand-${p.id}`}
+                className="sync-card"
+                role="button"
+                tabIndex={0}
+                onClick={() => onOpenProduct?.(p)}
+                onKeyDown={(event) => handleProductKeyDown(event, p)}
+              >
                 <div className="sync-img-box">
                   <img src={p.image} alt="product" />
                   <div className="sync-badge green-badge">{p.discount}% OFF</div>
@@ -249,7 +280,14 @@ function Home() {
           </button>
           <div className="sync-card-list" ref={scrollRefBestSeller}>
             {bestSellers.map((p, index) => (
-              <div key={`best-${p.id}`} className="sync-card">
+              <div
+                key={`best-${p.id}`}
+                className="sync-card"
+                role="button"
+                tabIndex={0}
+                onClick={() => onOpenProduct?.(p)}
+                onKeyDown={(event) => handleProductKeyDown(event, p)}
+              >
                 <div className="sync-img-box">
                   <img src={p.image} alt="product" />
                   <span className="sync-badge red-badge">Top {index + 1}</span>

@@ -1,137 +1,112 @@
-import { useState } from "react";
 import "../assets/css/productDetail.css";
+import fallbackImage from "../assets/img/sanpham_card.jpg";
 
-import dielacMain from "../assets/img/dielac-main.jpg";
-import dielac1 from "../assets/img/dielac-1.jpg";
-import dielac2 from "../assets/img/dielac-2.jpg";
-import dielac3 from "../assets/img/dielac-3.jpg";
-import dielac4 from "../assets/img/dielac-4.jpg";
-import dielac5 from "../assets/img/dielac-5.jpg";
-import dielac6 from "../assets/img/dielac-6.jpg";
+const formatPrice = (price) =>
+  `${Number(price || 0).toLocaleString("vi-VN")} VND`;
 
-function ProductDetail() {
-  const productImages = [
-    dielac1,
-    dielac2,
-    dielac3,
-    dielac4,
-    dielac5,
-    dielac6,
-  ];
+const ageLabels = {
+  "0-6": "0 - 6 tháng",
+  "6-12": "6 - 12 tháng",
+  "1-2": "1 - 2 tuổi",
+  "2-6": "2 - 6 tuổi",
+  "6+": "trên 6 tuổi",
+};
 
-  const variants = [
-    {
-      id: 1,
-      weight: "400gr",
-      price: "360.000 VND",
-      image: dielac1,
-    },
-    {
-      id: 2,
-      weight: "800gr",
-      price: "720.000 VND",
-      image: dielacMain,
-    },
-  ];
-
-  const [mainImage, setMainImage] = useState(dielacMain);
-  const [selectedVariant, setSelectedVariant] = useState(variants[0]);
-
-  const handleSelectVariant = (variant) => {
-    setSelectedVariant(variant);
-    setMainImage(variant.image);
-  };
-
-  const handleThumbnailClick = (image) => {
-    setMainImage(image);
-  };
+function ProductDetail({ product, onBack, onAddToCart }) {
+  if (!product) {
+    return (
+      <div className="product-detail-content">
+        <p>Không tìm thấy thông tin sản phẩm.</p>
+        <button type="button" className="detail-back-button" onClick={onBack}>
+          Quay lại
+        </button>
+      </div>
+    );
+  }
 
   return (
-    <div className="product-detail-content">
-      <div className="breadcrumb">Các loại sữa &gt; Chi tiết sản phẩm</div>
-
-      <div className="product-top">
-        <div className="product-image-box">
-          <img
-            src={mainImage}
-            alt="Sữa bột Dielac Alpha Gold"
-            className="main-product-image"
-          />
-          {/* <button className="zoom-btn">🔍</button> */}
+    <div className="product-detail-layout">
+      <div className="product-detail-content">
+        <button type="button" className="detail-back-button" onClick={onBack}>
+          ← Quay lại
+        </button>
+        <div className="breadcrumb">
+          {product.categoryLabel || product.category || "Sản phẩm"} &gt; Chi tiết sản phẩm
         </div>
 
-        <div className="product-info-box">
-          <h1 className="product-price">{selectedVariant.price}</h1>
-
-          <h2 className="product-title">
-            Sữa bột Dielac Alpha Gold 800gr
-            <br />
-            (6-12 tháng)
-          </h2>
-
-          <p className="sold-count">Đã bán 3.6k</p>
-
-          <div className="variant-list">
-            {variants.map((variant) => (
-              <div
-                key={variant.id}
-                className={
-                  selectedVariant.id === variant.id
-                    ? "variant-card active"
-                    : "variant-card"
-                }
-                onClick={() => handleSelectVariant(variant)}
-              >
-                <img src={variant.image} alt={variant.weight} />
-                <p className="variant-weight">{variant.weight}</p>
-                <p className="variant-price">{variant.price}</p>
-              </div>
-            ))}
+        <div className="product-top">
+          <div className="product-image-box">
+            <img
+              src={product.image || fallbackImage}
+              alt={product.description || "Sản phẩm"}
+              className="main-product-image"
+            />
           </div>
 
-          <button className="add-cart-btn">Thêm vào giỏ hàng</button>
-        </div>
-      </div>
+          <div className="product-info-box">
+            {product.oldPrice > product.newPrice && (
+              <p className="product-old-price">
+                Giá cũ: {formatPrice(product.oldPrice)}
+              </p>
+            )}
+            <h1 className="product-price">{formatPrice(product.newPrice)}</h1>
+            <h2 className="product-title">{product.description}</h2>
+            {typeof product.sold === "number" && (
+              <p className="sold-count">
+                Đã bán {product.sold.toLocaleString("vi-VN")}
+              </p>
+            )}
 
-      <div className="thumbnail-list">
-        {productImages.map((image, index) => (
-          <div
-            className="thumb-item"
-            key={index}
-            onClick={() => handleThumbnailClick(image)}
-          >
-            <img src={image} alt={`thumb-${index}`} />
-          </div>
-        ))}
-      </div>
+            <div className="product-detail-facts">
+              <p>
+                <strong>Danh mục:</strong>{" "}
+                {product.categoryLabel || product.category || "Chưa cập nhật"}
+              </p>
+              {product.age && (
+                <p>
+                  <strong>Độ tuổi phù hợp:</strong>{" "}
+                  {ageLabels[product.age] || product.age}
+                </p>
+              )}
+              {typeof product.rating === "number" && (
+                <p>
+                  <strong>Đánh giá:</strong> {"⭐".repeat(product.rating)}
+                </p>
+              )}
+              {typeof product.discount === "number" && product.discount > 0 && (
+                <p>
+                  <strong>Ưu đãi:</strong> Giảm {product.discount}%
+                </p>
+              )}
+            </div>
 
-      <div className="product-bottom">
-        <div className="detail-info-box">
-          <h3>Thông tin chi tiết</h3>
-
-          <div className="detail-content">
-            <p><strong>Đặc điểm nổi bật</strong></p>
-            <ul>
-              <li>Bổ sung DHA hỗ trợ phát triển trí não</li>
-              <li>Có Omega 3 hỗ trợ phát triển toàn diện</li>
-              <li>Tăng cường hấp thu dưỡng chất</li>
-              <li>Có canxi giúp xương thêm chắc khỏe</li>
-            </ul>
-
-            <p><strong>Nơi sản xuất</strong></p>
-            <ul>
-              <li>Việt Nam</li>
-            </ul>
-
-            <p>Ngày sản xuất: 03/06/2018</p>
-            <p>Hạn sử dụng: dùng 12 tháng từ khi mở nắp</p>
+            <button
+              type="button"
+              className="add-cart-btn"
+              onClick={() => onAddToCart(product)}
+            >
+              Thêm vào giỏ hàng
+            </button>
           </div>
         </div>
 
-        <div className="policy-box">
-          <p>100% sản phẩm chính hãng</p>
-          <p>1 đổi 1 trong vòng 1 tháng</p>
-          <p>Miễn phí vận chuyển</p>
+        <div className="product-bottom">
+          <div className="detail-info-box">
+            <h3>Thông tin sản phẩm</h3>
+            <div className="detail-content">
+              <p>{product.description}</p>
+              <p>Mã sản phẩm: {product.id}</p>
+              <p>
+                Danh mục: {product.categoryLabel || product.category || "Chưa cập nhật"}
+              </p>
+            </div>
+          </div>
+
+          <div className="policy-box">
+            <p>Thông tin sản phẩm chính xác theo mô tả</p>
+            <p>Hỗ trợ khách hàng khi đặt hàng</p>
+            <p>Liên hệ cửa hàng để được tư vấn</p>
+          </div>
         </div>
       </div>
     </div>

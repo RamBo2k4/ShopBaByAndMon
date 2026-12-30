@@ -158,6 +158,7 @@
     display: flex;
     flex-direction: column;
     box-shadow: 0 14px 26px rgba(17, 73, 122, 0.08);
+    cursor: pointer;
 }
 .sync-card:hover {
     /* Hover nâng card để tăng cảm giác tương tác */

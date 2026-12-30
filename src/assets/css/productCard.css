@@ -8,6 +8,7 @@
   font-family: Arial, sans-serif;
   height: 430px;
   box-shadow: 0 10px 24px rgba(51, 155, 229, 0.14);
+  cursor: pointer;
 }
 
 /* IMAGE */

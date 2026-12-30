@@ -50,6 +50,7 @@
 import "../assets/css/productcard.css";
 import imgProduct from "../assets/img/sanpham_card.jpg";
 function ProductCard({
+  id,
   oldPrice,
   newPrice,
   discount,
@@ -59,9 +60,46 @@ function ProductCard({
   options,
   image,
   age,
+  category,
+  onAddToCart,
+  onOpenProduct,
 }) {
+  const product = {
+    id,
+    oldPrice,
+    newPrice,
+    discount,
+    description,
+    sold,
+    rating,
+    options,
+    image,
+    age,
+    category,
+  };
+
+  const handleAddToCart = (event) => {
+    event.stopPropagation();
+    onAddToCart?.(product);
+  };
+
+  const handleCardKeyDown = (event) => {
+    if (event.target !== event.currentTarget) return;
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      onOpenProduct?.(product);
+    }
+  };
+
   return (
-    <div className="product-card">
+    <div
+      className="product-card"
+      role="button"
+      tabIndex={0}
+      onClick={() => onOpenProduct?.(product)}
+      onKeyDown={handleCardKeyDown}
+      aria-label={`Xem chi tiết ${description}`}
+    >
       {/* IMAGE */}
       <div className="product-image">
         <img src={image || imgProduct} alt="product" />
@@ -113,7 +151,12 @@ function ProductCard({
       </div>
 
       {/* CART BUTTON */}
-      <button className="cart-btn">
+      <button
+        className="cart-btn"
+        type="button"
+        onClick={handleAddToCart}
+        title="Thêm vào giỏ hàng"
+      >
         <i className="fi fi-rr-shopping-cart-add"></i>
       </button>
     </div>

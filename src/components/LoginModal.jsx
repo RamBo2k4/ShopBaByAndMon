@@ -1,6 +1,7 @@
 import { useState } from "react";
 import loginImg from "../assets/img/login.jpg";
 import "../assets/css/loginModal.css";
+import { apiUrl } from "../utils/api";
 
 function LoginModal({ isOpen, onClose, onLogin }) {
   const [isRegisterMode, setIsRegisterMode] = useState(false);
@@ -15,10 +16,8 @@ function LoginModal({ isOpen, onClose, onLogin }) {
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
 
-  const API = "http://localhost:5000";
-
   const loginUser = async (phone, password) => {
-    const res = await fetch(API + "/login", {
+    const res = await fetch(apiUrl("/login"), {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -29,7 +28,7 @@ function LoginModal({ isOpen, onClose, onLogin }) {
   };
 
   const registerUser = async (fullName, phone, password) => {
-    const res = await fetch(API + "/register", {
+    const res = await fetch(apiUrl("/register"), {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -120,7 +119,17 @@ function LoginModal({ isOpen, onClose, onLogin }) {
       return;
     }
 
-    onLogin(res.user);
+    try {
+      await onLogin(res.user);
+    } catch (loginError) {
+      setError(
+        loginError instanceof Error
+          ? loginError.message
+          : "Không thể tải thông tin tài khoản."
+      );
+      return;
+    }
+
     onClose();
     resetForm();
   };

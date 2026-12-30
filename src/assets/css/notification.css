@@ -21,6 +21,12 @@
     flex-shrink: 0; 
 }
 
+.tabs h3 {
+    margin: 0;
+    padding: 15px 10px;
+    color: #1e293b;
+}
+
 .tabs button {
     background: none;
     border: none;
@@ -72,6 +78,11 @@
 .noti-list::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
 
 /* Từng Card thông báo */
+.noti-entry {
+    display: flex;
+    flex-direction: column;
+}
+
 .noti-item {
     display: flex;
     align-items: center;
@@ -84,6 +95,9 @@
     box-sizing: border-box;
     transition: all 0.2s ease;
     cursor: pointer;
+    color: #1e293b;
+    font: inherit;
+    text-align: left;
 }
 
 /* Hover trên từng thông báo */
@@ -150,4 +164,49 @@
 
 .noti-item.read {
     opacity: 0.7;
+}
+
+.noti-expand-icon {
+    margin: 0 16px;
+    color: #2196F3;
+    font-size: 13px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.noti-order-details {
+    padding: 18px 22px;
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-top: 0;
+    border-radius: 0 0 14px 14px;
+    color: #334155;
+    font-size: 14px;
+}
+
+.noti-order-details h4 {
+    margin: 0 0 12px;
+    color: #1e293b;
+}
+
+.noti-order-details p {
+    margin: 7px 0;
+    overflow-wrap: anywhere;
+}
+
+.noti-order-products {
+    margin: 12px 0;
+}
+
+.noti-order-total {
+    padding-top: 10px;
+    border-top: 1px solid #e2e8f0;
+    color: #0d47a1;
+    font-size: 16px;
+}
+
+.noti-empty {
+    margin: auto;
+    color: #64748b;
+    text-align: center;
 }

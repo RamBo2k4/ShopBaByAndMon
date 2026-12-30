@@ -1,21 +1,15 @@
 // components/ProductList.jsx
-import { useEffect, useState } from "react";
+import { useState } from "react";
 
 import "../assets/css/ProductList.css";
 import AgeFilterBar from "../components/AgeFilterBar";
 import ProductGrid from "../components/ProductGrid";
+import useProducts from "../hooks/useProducts";
 
 //nhận category từ App
-function ProductList({ category }) {
+function ProductList({ category, onAddToCart, onOpenProduct }) {
   const [activeAge, setActiveAge] = useState("all");
-  const [products, setProducts] = useState([]);
-
-  useEffect(() => {
-    fetch("/data/products.json")
-      .then((res) => res.json())
-      .then((data) => setProducts(data))
-      .catch((err) => console.error("Lỗi load JSON:", err));
-  }, []);
+  const { products, loading, error } = useProducts();
 
   //lọc theo category (giữ nguyên logic cũ của bạn)
   const categoryFiltered =
@@ -31,9 +25,15 @@ function ProductList({ category }) {
 
   return (
     <main className="product-list">
+      {loading && <p>Đang tải sản phẩm...</p>}
+      {error && <p role="alert">{error}</p>}
       <AgeFilterBar activeAge={activeAge} setActiveAge={setActiveAge} />
 
-      <ProductGrid products={filteredProducts} />
+      <ProductGrid
+        products={filteredProducts}
+        onAddToCart={onAddToCart}
+        onOpenProduct={onOpenProduct}
+      />
     </main>
   );
 }

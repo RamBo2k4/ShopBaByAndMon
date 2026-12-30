@@ -1,22 +1,16 @@
-﻿import { useEffect, useMemo, useState } from "react";
+﻿import { useMemo, useState } from "react";
 import { useParams } from "react-router-dom";
 
 import "../assets/css/ProductList.css";
 import AgeFilterBar from "./AgeFilterBar";
 import ProductGrid from "./ProductGrid";
 import { getCollectionConfig, matchesAgeFilter } from "../utils/collectionConfig";
+import useProducts from "../hooks/useProducts";
 
-function ProductList() {
+function ProductList({ onAddToCart, onOpenProduct }) {
   const { type } = useParams();
-  const [products, setProducts] = useState([]);
   const [activeAge, setActiveAge] = useState("all");
-
-  useEffect(() => {
-    fetch("/product.json")
-      .then((res) => res.json())
-      .then((data) => setProducts(data))
-      .catch((err) => console.error("Lỗi tải danh sách sản phẩm:", err));
-  }, []);
+  const { products, loading, error } = useProducts();
 
   const currentCollection = getCollectionConfig(type);
 
@@ -32,6 +26,8 @@ function ProductList() {
 
   return (
     <main className="product-list">
+      {loading && <p>Đang tải sản phẩm...</p>}
+      {error && <p role="alert">{error}</p>}
       <div className="product-list-header">
         <h2>{currentCollection.title}</h2>
         <p>{filteredProducts.length} sản phẩm</p>
@@ -39,7 +35,11 @@ function ProductList() {
 
       <AgeFilterBar activeAge={activeAge} setActiveAge={setActiveAge} />
 
-      <ProductGrid products={filteredProducts} />
+      <ProductGrid
+        products={filteredProducts}
+        onAddToCart={onAddToCart}
+        onOpenProduct={onOpenProduct}
+      />
     </main>
   );
 }

@@ -1,6 +1,14 @@
 import React from 'react';
 
-const CartSummary = ({ subtotal, discount, total }) => {
+const CartSummary = ({
+  subtotal,
+  discount,
+  total,
+  onCheckout,
+  checkoutErrors,
+  checkoutMessage,
+  isSubmitting,
+}) => {
   const formatPrice = (price) => {
     return price.toLocaleString('vi-VN') + ' VND';
   };
@@ -24,7 +32,26 @@ const CartSummary = ({ subtotal, discount, total }) => {
         <span>{formatPrice(total)}</span>
       </div>
       
-      <button className="checkout-btn">Thanh toán</button>
+      {checkoutErrors.length > 0 && (
+        <ul className="checkout-errors" role="alert">
+          {checkoutErrors.map((error) => (
+            <li key={error}>{error}</li>
+          ))}
+        </ul>
+      )}
+      {checkoutMessage && (
+        <p className="checkout-message" role="status">
+          {checkoutMessage}
+        </p>
+      )}
+      <button
+        className="checkout-btn"
+        type="button"
+        onClick={onCheckout}
+        disabled={isSubmitting}
+      >
+        {isSubmitting ? "Đang xử lý..." : "Thanh toán"}
+      </button>
     </div>
   );
 };

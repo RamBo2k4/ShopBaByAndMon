@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import Voucher from "../components/voucher";
 import bannerImg from "../assets/img/banner_sale.jpg";
 import logoImg from "../assets/img/logo.jpg";
@@ -55,18 +55,12 @@ function Sale() {
     },
   ];
 
-  useEffect(() => {
-    const saved = JSON.parse(localStorage.getItem("savedVouchers") || "[]");
-    setSavedVouchers(saved);
-  }, []);
-
   const handleSaveVoucher = (code) => {
     if (!code) return;
     if (savedVouchers.includes(code)) return;
 
     const updatedSaved = [...savedVouchers, code];
     setSavedVouchers(updatedSaved);
-    localStorage.setItem("savedVouchers", JSON.stringify(updatedSaved));
   };
 
   return (

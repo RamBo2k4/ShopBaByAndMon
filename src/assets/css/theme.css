@@ -1,0 +1,188 @@
+.app[data-theme="light"] {
+  color-scheme: light;
+  color: #213547;
+  background: #fff;
+}
+
+.app[data-theme="dark"] {
+  color-scheme: dark;
+  color: #e5e7eb;
+  background: #111827;
+}
+
+.app[data-theme="dark"] .layout,
+.app[data-theme="dark"] .content {
+  background: #111827;
+}
+
+.app[data-theme="dark"] .main-menu {
+  color: #e5e7eb;
+  background: #172235;
+}
+
+.app[data-theme="dark"] .main-menu__brand-box,
+.app[data-theme="dark"] .main-menu__brand-item {
+  background: #1f2937;
+  border-color: #374151;
+}
+
+.app[data-theme="dark"] .home-body {
+  background: linear-gradient(180deg, #111827, #172235);
+}
+
+.app[data-theme="dark"] .blue-bg {
+  background: linear-gradient(180deg, #1f2937, #172235);
+}
+
+.app[data-theme="dark"] .blue-bg .sync-card,
+.app[data-theme="dark"] .pink-bg .sync-card {
+  color: #e5e7eb;
+  background: #263449;
+}
+
+.app[data-theme="dark"] .blue-bg .sync-img-box,
+.app[data-theme="dark"] .pink-bg .sync-img-box {
+  background: #f8fafc;
+}
+
+.app[data-theme="dark"] .blue-text,
+.app[data-theme="dark"] .blue-bg .sync-name,
+.app[data-theme="dark"] .blue-bg .p-price-blue {
+  color: #bfdbfe;
+}
+
+.app[data-theme="dark"] .product-list,
+.app[data-theme="dark"] .cart-page {
+  color: #e5e7eb;
+  background: #111827;
+}
+
+.app[data-theme="dark"] .product-list-header h2,
+.app[data-theme="dark"] .product-list-header p {
+  color: #d1d5db;
+}
+
+.app[data-theme="dark"] .product-card {
+  background: #1f2937;
+}
+
+.app[data-theme="dark"] .product-info .description {
+  color: #d1d5db;
+}
+
+.app[data-theme="dark"] .cart-items-section,
+.app[data-theme="dark"] .cart-summary,
+.app[data-theme="dark"] .empty-cart {
+  color: #e5e7eb;
+  background: #1f2937;
+}
+
+.app[data-theme="dark"] .cart-item,
+.app[data-theme="dark"] .address-info,
+.app[data-theme="dark"] .address-form {
+  color: #e5e7eb;
+  background: #263449;
+}
+
+.app[data-theme="dark"] .item-name,
+.app[data-theme="dark"] .support-info p {
+  color: #cbd5e1;
+}
+
+.app[data-theme="dark"] .noti-container,
+.app[data-theme="dark"] .tabs,
+.app[data-theme="dark"] .noti-item {
+  color: #e5e7eb;
+  background: #1f2937;
+  border-color: #374151;
+}
+
+.app[data-theme="dark"] .tabs h3,
+.app[data-theme="dark"] .noti-empty {
+  color: #cbd5e1;
+}
+
+.app[data-theme="dark"] .noti-list {
+  background: #111827;
+}
+
+.app[data-theme="dark"] .noti-item.unread {
+  background: #263449;
+}
+
+.app[data-theme="dark"] .noti-item .content h4 {
+  color: #e5e7eb;
+}
+
+.app[data-theme="dark"] .noti-item .content p {
+  color: #cbd5e1;
+}
+
+.app[data-theme="dark"] .noti-order-details {
+  color: #cbd5e1;
+  background: #1f2937;
+  border-color: #374151;
+}
+
+.app[data-theme="dark"] .noti-order-details h4,
+.app[data-theme="dark"] .noti-order-total {
+  color: #bfdbfe;
+}
+
+.app[data-theme="dark"] .login-modal-box,
+.app[data-theme="dark"] .login-form {
+  color: #e5e7eb;
+  background: #1f2937;
+}
+
+.app[data-theme="dark"] .login-right h2,
+.app[data-theme="dark"] .login-form label,
+.app[data-theme="dark"] .forgot-text,
+.app[data-theme="dark"] .register-text {
+  color: #e5e7eb;
+}
+
+.app[data-theme="dark"] input,
+.app[data-theme="dark"] textarea,
+.app[data-theme="dark"] select {
+  color: #e5e7eb;
+  background-color: #263449;
+  border-color: #4b5563;
+}
+
+.app[data-theme="dark"] .search-box input {
+  caret-color: #e5e7eb;
+}
+
+.app[data-theme="dark"] .product-detail-content,
+.app[data-theme="dark"] .detail-info-box,
+.app[data-theme="dark"] .policy-box,
+.app[data-theme="dark"] .variant-card {
+  color: #e5e7eb;
+  background: #1f2937;
+}
+
+.app[data-theme="dark"] .settings-menu {
+  color: #e5e7eb;
+  background: #1f2937;
+  border-color: #374151;
+}
+
+.app[data-theme="dark"] .profile-menu {
+  color: #e5e7eb;
+  background: #1f2937;
+  border-color: #374151;
+}
+
+.app[data-theme="dark"] .profile-menu p span {
+  color: #9ca3af;
+}
+
+.app[data-theme="dark"] .header-actions .settings-menu button {
+  color: #e5e7eb;
+}
+
+.app[data-theme="dark"] .header-actions .settings-menu button:hover,
+.app[data-theme="dark"] .header-actions .settings-menu button.selected {
+  background: #374151;
+}

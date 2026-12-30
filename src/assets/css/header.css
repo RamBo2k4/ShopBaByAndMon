@@ -68,6 +68,102 @@ body {
   gap: 20px;
 }
 
+.settings-control {
+  position: relative;
+}
+
+.profile-control {
+  position: relative;
+}
+
+.profile-menu {
+  position: absolute;
+  top: calc(100% + 12px);
+  right: 0;
+  z-index: 10000;
+  width: 250px;
+  padding: 16px;
+  border: 1px solid #d5e2ef;
+  border-radius: 12px;
+  background: #fff;
+  color: #213547;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+}
+
+.profile-menu h3 {
+  margin: 0 0 14px;
+  font-size: 16px;
+}
+
+.profile-menu p {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  margin: 0 0 12px;
+  font-size: 13px;
+}
+
+.profile-menu p span {
+  color: #64748b;
+}
+
+.profile-menu p strong {
+  overflow-wrap: anywhere;
+}
+
+.header-actions .profile-menu .profile-logout {
+  width: 100%;
+  margin-top: 4px;
+  padding: 9px;
+  border-radius: 8px;
+  background: #e5484d;
+  color: #fff;
+  font-size: 14px;
+}
+
+.header-actions .profile-menu .profile-logout:hover {
+  background: #c93439;
+  box-shadow: none;
+  transform: none;
+}
+
+.settings-menu {
+  position: absolute;
+  top: calc(100% + 12px);
+  right: 0;
+  z-index: 10000;
+  width: 190px;
+  padding: 14px;
+  border: 1px solid #d5e2ef;
+  border-radius: 12px;
+  background: #fff;
+  color: #213547;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+}
+
+.settings-menu p {
+  margin: 0 0 10px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.header-actions .settings-menu button {
+  width: 100%;
+  padding: 9px 10px;
+  flex-direction: row;
+  justify-content: flex-start;
+  border-radius: 8px;
+  color: #213547;
+  font-size: 14px;
+}
+
+.header-actions .settings-menu button:hover,
+.header-actions .settings-menu button.selected {
+  background: #e8f4ff;
+  box-shadow: none;
+  transform: none;
+}
+
 .header-actions button {
   background: none;
   border: none;

@@ -27,6 +27,14 @@
   margin-bottom: 20px;
 }
 
+.detail-back-button {
+  margin-bottom: 14px;
+  padding: 8px 14px;
+  color: #1769aa;
+  background: #eaf7ff;
+  border: 1px solid #9ed5fa;
+}
+
 .product-top {
   display: flex;
   gap: 24px;
@@ -78,6 +86,12 @@
   font-weight: bold;
 }
 
+.product-old-price {
+  margin: 0 0 6px;
+  color: #64748b;
+  text-decoration: line-through;
+}
+
 .product-title {
   font-size: 24px;
   margin: 0 0 16px;
@@ -88,6 +102,15 @@
 .sold-count {
   font-size: 18px;
   margin-bottom: 24px;
+}
+
+.product-detail-facts {
+  margin: 22px 0;
+  line-height: 1.7;
+}
+
+.product-detail-facts p {
+  margin: 6px 0;
 }
 
 .variant-list {

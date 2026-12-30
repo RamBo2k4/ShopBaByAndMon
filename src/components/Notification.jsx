@@ -1,59 +1,171 @@
+import { useEffect, useState } from "react";
 import "../assets/css/notification.css";
-import { useState } from "react";
+import { apiUrl } from "../utils/api";
 
-const data = [
-    { id: 1, title: "Đơn hàng #123 đã được xác nhận", desc: "Shop đang chuẩn bị hàng cho bạn", time: "2 phút trước", type: "order", isRead: false },
-    { id: 2, title: "Đơn hàng #124 đang được giao", desc: "Shipper đang trên đường đến bạn", time: "10 phút trước", type: "order", isRead: false },
-    { id: 3, title: "Đơn hàng #120 đã giao thành công", desc: "Cảm ơn bạn đã mua hàng", time: "1 giờ trước", type: "order", isRead: true },
-    { id: 4, title: "Voucher giảm 50k", desc: "Áp dụng cho đơn từ 300k", time: "30 phút trước", type: "sale", isRead: false },
-    { id: 5, title: "Flash Sale 40%", desc: "Nhiều sản phẩm mẹ & bé đang giảm mạnh", time: "2 giờ trước", type: "sale", isRead: true },
-    { id: 6, title: "Freeship toàn quốc", desc: "Áp dụng cho đơn từ 199k", time: "Hôm nay", type: "sale", isRead: false },
-    { id: 7, title: "Cập nhật hệ thống", desc: "Chúng tôi đã nâng cấp trải nghiệm người dùng", time: "Hôm qua", type: "system", isRead: true },
-    { id: 8, title: "Bảo trì hệ thống", desc: "Hệ thống sẽ bảo trì từ 2h - 4h sáng", time: "2 ngày trước", type: "system", isRead: true },
-    { id: 9, title: "Tài khoản của bạn đã được cập nhật", desc: "Thông tin cá nhân đã được lưu thành công", time: "3 ngày trước", type: "system", isRead: false },
-];
+function Notification({ user }) {
+  const [notifications, setNotifications] = useState([]);
+  const [selectedNotificationId, setSelectedNotificationId] = useState(null);
+  const [readOrderIds, setReadOrderIds] = useState(() => new Set());
+  const [isLoading, setIsLoading] = useState(false);
+  const [error, setError] = useState("");
+  const phone = user?.phone;
 
-const Notification = () => {
-    const [tab, setTab] = useState("all");
+  useEffect(() => {
+    if (!phone) {
+      setNotifications([]);
+      setIsLoading(false);
+      setError("");
+      return undefined;
+    }
 
-    const filterData = tab === "all" ? data : data.filter((item) => item.type === tab);
+    const controller = new AbortController();
+    setIsLoading(true);
+    setError("");
 
-    const getIcon = (type) => {
-        if (type === "order") return "🛒";
-        if (type === "sale") return "🔥";
-        return "🔔";
-    };
+    fetch(apiUrl(`/orders/${encodeURIComponent(phone)}`), {
+      signal: controller.signal,
+    })
+      .then(async (response) => {
+        const result = await response.json();
+        if (!response.ok || !result.success) {
+          throw new Error(result.message || "Không thể tải thông báo.");
+        }
 
-    return (
-        <div className="noti-container">
-            {/* Header Tabs */}
-            <div className="tabs">
-                <button className={tab === "all" ? "active" : ""} onClick={() => setTab("all")}>Hoạt động</button>
-                <button className={tab === "order" ? "active" : ""} onClick={() => setTab("order")}>Đơn hàng</button>
-                <button className={tab === "sale" ? "active" : ""} onClick={() => setTab("sale")}>Ưu đãi</button>
-            </div>
+        const orders = result.orders.map((order) => {
+          const id = String(order._id);
+          const statusMessage =
+            order.status === "pending"
+              ? "Đơn hàng đang chờ cửa hàng xác nhận."
+              : `Trạng thái đơn hàng: ${order.status}.`;
 
-            {/* List thông báo */}
-            <div className="noti-list">
-                {filterData.map((item) => (
-                    <div key={item.id} className={`noti-item ${item.isRead ? "read" : "unread"}`}>
-                        <div className="noti-left-group">
-                            <div className="icon-circle">
-                                {getIcon(item.type)}
-                            </div>
-                            <div className="content">
-                                <h4>{item.title}</h4>
-                                <p>{item.desc}</p>
-                                <span className="time">{item.time}</span>
-                            </div>
-                        </div>
+          return {
+            id,
+            title: `Đơn hàng #${id} đã được đặt`,
+            desc: statusMessage,
+            time: new Date(order.createdAt).toLocaleString("vi-VN"),
+            details: order,
+          };
+        });
+        setNotifications(orders);
+        setSelectedNotificationId(null);
+        setReadOrderIds(new Set());
+      })
+      .catch((fetchError) => {
+        if (fetchError.name === "AbortError") return;
+        console.error("Lỗi tải thông báo đơn hàng:", fetchError);
+        setError(fetchError.message);
+      })
+      .finally(() => {
+        if (!controller.signal.aborted) setIsLoading(false);
+      });
 
-                        {!item.isRead && <span className="blue-status-dot"></span>}
-                    </div>
-                ))}
-            </div>
-        </div>
+    return () => controller.abort();
+  }, [phone]);
+
+  const toggleNotification = (item) => {
+    setSelectedNotificationId((selectedId) =>
+      selectedId === item.id ? null : item.id
     );
-};
+    setReadOrderIds((currentIds) => new Set(currentIds).add(item.id));
+  };
+
+  const formatPrice = (price) =>
+    `${Number(price || 0).toLocaleString("vi-VN")} VND`;
+
+  return (
+    <div className="noti-container">
+      <div className="tabs">
+        <h3>Thông báo đơn hàng</h3>
+      </div>
+
+      <div className="noti-list">
+        {!phone ? (
+          <p className="noti-empty">Đăng nhập để xem thông báo đơn hàng.</p>
+        ) : isLoading ? (
+          <p className="noti-empty">Đang tải thông báo...</p>
+        ) : error ? (
+          <p className="noti-empty" role="alert">{error}</p>
+        ) : notifications.length === 0 ? (
+          <p className="noti-empty">Chưa có thông báo đơn hàng.</p>
+        ) : (
+          notifications.map((item) => {
+            const isSelected = selectedNotificationId === item.id;
+            const isRead = readOrderIds.has(item.id);
+            const details = item.details;
+
+            return (
+              <div className="noti-entry" key={item.id}>
+                <button
+                  type="button"
+                  className={`noti-item ${isRead ? "read" : "unread"}`}
+                  aria-expanded={isSelected}
+                  onClick={() => toggleNotification(item)}
+                >
+                  <div className="noti-left-group">
+                    <div className="icon-circle">🛒</div>
+                    <div className="content">
+                      <h4>{item.title}</h4>
+                      <p>{item.desc}</p>
+                      <span className="time">{item.time}</span>
+                    </div>
+                  </div>
+                  <span className="noti-expand-icon">
+                    {isSelected ? "Thu gọn" : "Chi tiết"}
+                  </span>
+                  {!isRead && <span className="blue-status-dot" />}
+                </button>
+
+                {isSelected && (
+                  <div className="noti-order-details">
+                    <h4>Chi tiết đơn hàng</h4>
+                    <p>
+                      <strong>Người đặt:</strong> {details.customer.fullName} -{" "}
+                      {details.customer.phone}
+                    </p>
+                    <p>
+                      <strong>Người nhận:</strong>{" "}
+                      {details.shippingAddress.fullName} -{" "}
+                      {details.shippingAddress.phone}
+                    </p>
+                    <p>
+                      <strong>Địa chỉ:</strong>{" "}
+                      {details.shippingAddress.address},{" "}
+                      {details.shippingAddress.city}
+                    </p>
+                    <div className="noti-order-products">
+                      <strong>Sản phẩm</strong>
+                      {details.items.map((orderItem, index) => (
+                        <p key={`${orderItem.productId}-${index}`}>
+                          {orderItem.name} × {orderItem.quantity} —{" "}
+                          {formatPrice(orderItem.price * orderItem.quantity)}
+                        </p>
+                      ))}
+                    </div>
+                    <p>
+                      <strong>Tạm tính:</strong>{" "}
+                      {formatPrice(details.subtotal)}
+                    </p>
+                    <p>
+                      <strong>Giảm giá:</strong>{" "}
+                      {formatPrice(details.discount)}
+                    </p>
+                    {details.voucherCode && (
+                      <p>
+                        <strong>Mã giảm giá:</strong> {details.voucherCode}
+                      </p>
+                    )}
+                    <p className="noti-order-total">
+                      <strong>Tổng tiền:</strong> {formatPrice(details.total)}
+                    </p>
+                  </div>
+                )}
+              </div>
+            );
+          })
+        )}
+      </div>
+    </div>
+  );
+}
 
 export default Notification;
