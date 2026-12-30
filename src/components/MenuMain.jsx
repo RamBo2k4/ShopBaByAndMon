@@ -1,5 +1,12 @@
 import { useState } from "react";
 import "../assets/css/MenuMain.css";
+import bobbyImg from "../assets/img/bobby.png";
+import dielacImg from "../assets/img/dielac.png";
+import pigeonImg from "../assets/img/pigeon.png";
+import vinamilkImg from "../assets/img/vinamilk.png";
+import huggiesImg from "../assets/img/Huggies.png";
+import moonyImg from "../assets/img/moony.png";
+import menuBannerImg from "../assets/img/banner-menu.jpg";
 
 const menuData = [
   { id: 1, label: "Các loại sữa", category: "milk" },
@@ -12,12 +19,12 @@ const menuData = [
 ];
 
 const brands = [
-  { name: "Bobby", img: "../src/assets/img/bobby.png" },
-  { name: "Dielac", img: "../src/assets/img/dielac.png" },
-  { name: "Pigeon", img: "../src/assets/img/pigeon.png" },
-  { name: "Vinamilk", img: "../src/assets/img/vinamilk.png" },
-  { name: "Huggies", img: "../src/assets/img/Huggies.png" },
-  { name: "Moony", img: "../src/assets/img/moony.png" },
+  { name: "Bobby", img: bobbyImg },
+  { name: "Dielac", img: dielacImg },
+  { name: "Pigeon", img: pigeonImg },
+  { name: "Vinamilk", img: vinamilkImg },
+  { name: "Huggies", img: huggiesImg },
+  { name: "Moony", img: moonyImg },
 ];
 
 export default function MainMenu({
@@ -85,7 +92,7 @@ export default function MainMenu({
 
       <div className="main-menu__banner">
         <img
-          src="../src/assets/img/banner-menu.jpg"
+          src={menuBannerImg}
           alt="Siêu deal banner"
           className="main-menu__banner-img"
         />

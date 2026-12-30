@@ -1,4 +1,18 @@
 import IconGrid from "./IconGrid";
+import momoImg from "../assets/img/momo.png";
+import vietcombankImg from "../assets/img/vietcombank.jpg";
+import agribankImg from "../assets/img/Agribank.png";
+import vnpayImg from "../assets/img/vnpay.png";
+import jcbImg from "../assets/img/jcb.png";
+import zalopayImg from "../assets/img/zalopay.png";
+import techcombankImg from "../assets/img/tec.png";
+import bidvImg from "../assets/img/bi.png";
+import grapImg from "../assets/img/grap.png";
+import beImg from "../assets/img/be.jpg";
+import shopeImg from "../assets/img/shope.png";
+import qrImg from "../assets/img/QR.png";
+import appImg from "../assets/img/app.png";
+import googlePlayImg from "../assets/img/ggl.png";
 
 function Footer({ onNavigate }) {
 
@@ -19,19 +33,19 @@ function Footer({ onNavigate }) {
   };
 
   const ListPay = [
-    { src: "../src/assets//img/momo.png", link: "https://demo-momo.com" },
-    { src: "../src/assets/img/vietcombank.jpg", link: "https://demo-vietcombank.com" },
-    { src: "../src/assets/img/Agribank.png", link: "https://demo-agribank.com" },
-    { src: "../src/assets/img/vnpay.png", link: "https://demo-vnpay.com" },
-    { src: "../src/assets/img/jcb.png", link: "https://demo-jcb.com" },
-    { src: "../src/assets/img/zalopay.png", link: "https://demo-zalopay.com" },
-    { src: "../src/assets/img/tec.png", link: "https://demo-techcombank.com" },
-    { src: "../src/assets/img/bi.png", link: "https://demo-bidv.com" }
+    { src: momoImg, link: "https://demo-momo.com" },
+    { src: vietcombankImg, link: "https://demo-vietcombank.com" },
+    { src: agribankImg, link: "https://demo-agribank.com" },
+    { src: vnpayImg, link: "https://demo-vnpay.com" },
+    { src: jcbImg, link: "https://demo-jcb.com" },
+    { src: zalopayImg, link: "https://demo-zalopay.com" },
+    { src: techcombankImg, link: "https://demo-techcombank.com" },
+    { src: bidvImg, link: "https://demo-bidv.com" }
   ];
   const Listlogictic = [
-    { src: "../src/assets/img/grap.png", link: "https://demo-momo.com" },
-    { src: "../src/assets/img/be.jpg", link: "https://demo-vietcombank.com" },
-    { src: "../src/assets/img/shope.png", link: "https://demo-agribank.com" }
+    { src: grapImg, link: "https://demo-momo.com" },
+    { src: beImg, link: "https://demo-vietcombank.com" },
+    { src: shopeImg, link: "https://demo-agribank.com" }
   ];
 
   return (
@@ -97,10 +111,10 @@ function Footer({ onNavigate }) {
             flexWrap: "wrap",
             marginBottom: "25px"
           }}>
-            <img src="../src/assets/img/QR.png" style={{ width: "120px", height: "120px" }} />
+            <img src={qrImg} style={{ width: "120px", height: "120px" }} />
             <div style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
-              <img src="../src/assets/img/app.png" style={{ width: "160px" }} />
-              <img src="../src/assets/img/ggl.png" style={{ width: "160px" }} />
+              <img src={appImg} style={{ width: "160px" }} />
+              <img src={googlePlayImg} style={{ width: "160px" }} />
             </div>
           </div>
           <IconGrid icons={Listlogictic} rows={1} cols={3} size={60} />
