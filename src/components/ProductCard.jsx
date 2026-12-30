@@ -1,4 +1,4 @@
-// import "../assets/css/productcard.css";
+// import "../assets/css/productCard.css";
 // import imgProduct from "../assets/img/sanpham_card.jpg";
 
 // function ProductCard() {
@@ -47,7 +47,7 @@
 // }
 
 // export default ProductCard;
-import "../assets/css/productcard.css";
+import "../assets/css/productCard.css";
 import imgProduct from "../assets/img/sanpham_card.jpg";
 function ProductCard({
   id,
