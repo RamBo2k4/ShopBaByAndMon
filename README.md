@@ -5,6 +5,9 @@ ShopBaByAndMon là website cửa hàng trực tuyến mẫu dành cho gia đình
 ## Web demo
 
 [Truy cập website demo](https://shop-ba-by-and-mon-x8mq.vercel.app/)
+tài khoản demo :
+tk : 0375917111
+mk : 1 
 
 ## Nội dung website
 
